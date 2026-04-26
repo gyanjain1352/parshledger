@@ -1,0 +1,126 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 5 (Jewel & Luxury) with Archetype 2 (Performance Pro) for data clarity",
+  "core_principles": [
+    "Dark-first design system with precise high-contrast typography",
+    "Luxury finishes via subtle glassmorphism and gold accents",
+    "Mobile-first, data-dense glanceable layouts",
+    "Negative space used aggressively for premium feel"
+  ],
+  "typography": {
+    "fonts": [
+      {
+        "role": "headings_and_balances",
+        "family": "'Instrument Serif', serif",
+        "source": "Google Fonts",
+        "weight": "400",
+        "usage": "Used for massive balance numbers and hero headings. Gives 'Old Money Tech' feeling."
+      },
+      {
+        "role": "body_and_ui",
+        "family": "'Plus Jakarta Sans', sans-serif",
+        "source": "Google Fonts",
+        "weight": "400, 500, 600, 700",
+        "usage": "Highly legible geometric sans for data, tables, and standard UI elements. High tracking for overlines."
+      }
+    ],
+    "scales": {
+      "h1_balance": "text-5xl sm:text-6xl tracking-tight leading-none",
+      "h2": "text-3xl sm:text-4xl tracking-tight",
+      "h3": "text-2xl",
+      "h4": "text-xl",
+      "body": "text-base text-[#A1A1A8]",
+      "overline": "text-xs uppercase tracking-[0.2em] text-[#D4AF37]"
+    }
+  },
+  "color_palette": {
+    "backgrounds": {
+      "main_bg": "#0A0A0C",
+      "surface_elevated": "#141417",
+      "surface_glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1A8",
+      "muted": "#52525B"
+    },
+    "accents": {
+      "gold_primary": "#D4AF37",
+      "gold_bright": "#F5D061",
+      "gold_muted": "rgba(212, 175, 55, 0.2)"
+    },
+    "status": {
+      "success": "#34D399",
+      "danger": "#F87171"
+    }
+  },
+  "spacing_layout": {
+    "generous_padding": "Cards use p-6 or p-8 inside, never less, creating breathing room.",
+    "container": "max-w-md mx-auto relative h-full w-full min-h-screen bg-[#0A0A0C]",
+    "bento_grid": "grid-cols-2 gap-4, where balance is col-span-2, and monthly summaries are col-span-1"
+  },
+  "component_specs": {
+    "glass_card": {
+      "classes": "bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]",
+      "interaction": "hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300"
+    },
+    "solid_surface_card": {
+      "classes": "bg-[#141417] border border-[#27272A] rounded-2xl"
+    },
+    "floating_add_button": {
+      "classes": "fixed bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F5D061] text-black shadow-[0_0_24px_rgba(212,175,55,0.4)] flex items-center justify-center z-50",
+      "interaction": "active:scale-95 hover:scale-105 transition-transform"
+    },
+    "mic_visualizer": {
+      "description": "Uses Framer Motion. 3-4 concentric absolute divs with border-[#D4AF37] animating scale from 1 to 2 and opacity from 1 to 0."
+    },
+    "input_fields": {
+      "classes": "bg-transparent border-b border-white/20 rounded-none px-0 py-3 text-white focus:outline-none focus:border-[#D4AF37] focus:ring-0 placeholder-white/30 text-xl transition-colors"
+    }
+  },
+  "pages_and_features": {
+    "login_pin": "Biometric/PIN screen. Full viewport abstract dark background. Number pad with massive circular neomorphic buttons.",
+    "dashboard": "Top: 'Hello, Founder' -> Huge Balance using Instrument Serif. Two glass cards for Monthly Income/Expense side-by-side. Recent transactions list directly below.",
+    "add_transaction_modal": "Bottom sheet modal. Huge amount input area. Segmented control for Income/Expense. Category chips.",
+    "voice_entry": "Full screen overlay with dark blur. Central glowing gold mic. Real-time transcription text appearing.",
+    "ledger_history": "Filterable list. Transaction rows with minimal icons. Swiping left reveals 'Delete', right reveals 'Edit'.",
+    "charts_analytics": "Shadcn/Recharts customized with dark theme. Use gold for income line/bar, red/soft grey for expenses.",
+    "client_advances": "List of clients. Progress bar showing (Paid / Total). Tonal badges for 'Pending', 'Cleared'."
+  },
+  "media": {
+    "login_bg": {
+      "url": "https://images.unsplash.com/photo-1647101734210-ff5d79813069?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdvbGQlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzcxNjgzNzV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract black and gold swirls to be used as a subtle background for the Login/Welcome screen."
+    },
+    "empty_state_1": {
+      "url": "https://images.pexels.com/photos/21031387/pexels-photo-21031387.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Intricate golden wave patterns, can be masked inside an icon or used as a placeholder card background."
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke-width: 1.5. Clean, elegant."
+  },
+  "motion_and_interactions": {
+    "page_transitions": "Framer Motion: initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} transition={{ease: 'circOut', duration: 0.4}}",
+    "lists": "Staggered entrance for transaction rows.",
+    "haptic": "Simulate haptics visually by micro-scaling buttons on click (active:scale-95)."
+  },
+  "testing_attributes": [
+    "data-testid='login-pin-input'",
+    "data-testid='dashboard-total-balance'",
+    "data-testid='add-transaction-fab'",
+    "data-testid='voice-entry-btn'",
+    "data-testid='transaction-amount-input'",
+    "data-testid='transaction-save-btn'",
+    "data-testid='ledger-history-list'"
+  ],
+  "instructions_to_main_agent": [
+    "Do NOT use a generic white layout or basic Shadcn cards. Follow the glass_card component specs strictly.",
+    "Add Instrument Serif and Plus Jakarta Sans from Google Fonts in index.html.",
+    "Ensure the layout mimics a native app: 100vh max, overflow-y-auto on content areas, fixed bottom navigation or FAB.",
+    "For Recharts, strip out all grid lines, use single gold stroke for lines, to make charts look highly premium.",
+    "Use standard semantic HTML tags and append `data-testid` properties to every interactive element.",
+    "Do not build Shadcn components from scratch. Import primitives, apply the classes mentioned in 'component_specs'."
+  ]
+}
