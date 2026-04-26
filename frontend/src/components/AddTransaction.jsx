@@ -17,7 +17,7 @@ const MODES = ["cash", "upi", "bank", "card"];
 const EXP_CATS = ["Petrol","Food","Tea","Travel","Shopping","EMI","Rent","Office","Staff","Misc"];
 const INC_CATS = ["Advance","Client Payment","Salary","Refund","Cash Received"];
 
-export const AddTransaction = ({ open, onOpenChange, prefill, onSaved }) => {
+export const AddTransaction = ({ open, onOpenChange, prefill, editId, onSaved }) => {
   const [type, setType] = useState("expense");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Misc");
@@ -59,12 +59,15 @@ export const AddTransaction = ({ open, onOpenChange, prefill, onSaved }) => {
     if (!amount || Number(amount) <= 0) { toast.error("Enter a valid amount"); return; }
     setSaving(true);
     try {
-      await api.post("/transactions", {
-        type, amount: Number(amount), category, payment_mode: paymentMode,
-        person, notes,
-      });
-      playSound();
-      toast.success("Saved", { description: `${type} of ₹${amount} recorded` });
+      const payload = { type, amount: Number(amount), category, payment_mode: paymentMode, person, notes };
+      if (editId) {
+        await api.put(`/transactions/${editId}`, payload);
+        toast.success("Updated", { description: `${type} of ₹${amount}` });
+      } else {
+        await api.post("/transactions", payload);
+        playSound();
+        toast.success("Saved", { description: `${type} of ₹${amount} recorded` });
+      }
       onSaved && onSaved();
       onOpenChange(false);
     } catch (e) {
@@ -79,8 +82,8 @@ export const AddTransaction = ({ open, onOpenChange, prefill, onSaved }) => {
         className="bg-[#0A0A0C] border-t border-[#27272A] rounded-t-3xl text-white max-w-md mx-auto px-5 pb-8 pt-4 max-h-[90vh] overflow-y-auto"
       >
         <SheetHeader className="text-left">
-          <SheetTitle className="font-serif-pl text-3xl text-white">New Entry</SheetTitle>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Fast Add</p>
+          <SheetTitle className="font-serif-pl text-3xl text-white">{editId ? "Edit Entry" : "New Entry"}</SheetTitle>
+          <p className="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">{editId ? "Update" : "Fast Add"}</p>
         </SheetHeader>
 
         {/* Type segmented */}
@@ -160,7 +163,7 @@ export const AddTransaction = ({ open, onOpenChange, prefill, onSaved }) => {
           className="mt-6 w-full h-12 rounded-2xl text-black font-semibold"
           style={{ background: "linear-gradient(135deg,#F5D061,#D4AF37)" }}
         >
-          {saving ? "Saving…" : "Save Entry"}
+          {saving ? "Saving…" : (editId ? "Update Entry" : "Save Entry")}
         </Button>
       </SheetContent>
     </Sheet>

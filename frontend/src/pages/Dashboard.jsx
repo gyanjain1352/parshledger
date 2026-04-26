@@ -4,6 +4,8 @@ import { useAuth } from "../context/AuthContext";
 import api, { fmtINR } from "../lib/api";
 import AppShell from "../components/AppShell";
 import AddTransaction from "../components/AddTransaction";
+import SwipeRow from "../components/SwipeRow";
+import PullToRefresh from "../components/PullToRefresh";
 import { Logo } from "../components/Logo";
 import { ArrowDownRight, ArrowUpRight, Wallet, Banknote, Landmark, CreditCard, ChevronRight } from "lucide-react";
 
@@ -26,6 +28,7 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [recent, setRecent] = useState([]);
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState(null);
   const [params, setParams] = useSearchParams();
   const nav = useNavigate();
 
@@ -42,7 +45,8 @@ export default function Dashboard() {
   }, [params]); // eslint-disable-line
 
   return (
-    <AppShell onAdd={() => setOpen(true)}>
+    <AppShell onAdd={() => { setEditing(null); setOpen(true); }}>
+      <PullToRefresh onRefresh={load} testid="dashboard-ptr">
       <div className="flex items-center justify-between mt-2 mb-4 fade-in-up">
         <Logo />
       </div>
@@ -109,20 +113,34 @@ export default function Dashboard() {
             <div className="text-sm text-[#52525B] py-8 text-center">No entries yet. Tap + to begin.</div>
           )}
           {recent.map(t => (
-            <div key={t.id} className="bg-[#141417] border border-[#27272A] rounded-2xl px-4 py-3 flex items-center justify-between">
-              <div>
-                <div className="text-sm text-white">{t.category} {t.person ? `· ${t.person}` : ""}</div>
-                <div className="text-[11px] text-[#A1A1A8]">{new Date(t.date).toLocaleDateString()} · {t.payment_mode.toUpperCase()}</div>
+            <SwipeRow
+              key={t.id}
+              testid={`recent-row-${t.id}`}
+              onDelete={async () => { await api.delete(`/transactions/${t.id}`); load(); }}
+              onEdit={() => { setEditing({ id: t.id, prefill: { type: t.type, amount: t.amount, category: t.category, payment_mode: t.payment_mode, person: t.person, notes: t.notes } }); setOpen(true); }}
+            >
+              <div className="bg-[#141417] border border-[#27272A] rounded-2xl px-4 py-3 flex items-center justify-between">
+                <div>
+                  <div className="text-sm text-white">{t.category} {t.person ? `· ${t.person}` : ""}</div>
+                  <div className="text-[11px] text-[#A1A1A8]">{new Date(t.date).toLocaleDateString()} · {t.payment_mode.toUpperCase()}</div>
+                </div>
+                <div className={`font-serif-pl text-xl ${t.type==="expense" ? "text-[#F87171]" : "text-[#34D399]"}`}>
+                  {t.type==="expense" ? "-" : "+"}{fmtINR(t.amount)}
+                </div>
               </div>
-              <div className={`font-serif-pl text-xl ${t.type==="expense" ? "text-[#F87171]" : "text-[#34D399]"}`}>
-                {t.type==="expense" ? "-" : "+"}{fmtINR(t.amount)}
-              </div>
-            </div>
+            </SwipeRow>
           ))}
         </div>
       </div>
 
-      <AddTransaction open={open} onOpenChange={setOpen} onSaved={load} />
+      </PullToRefresh>
+      <AddTransaction
+        open={open}
+        onOpenChange={(v) => { setOpen(v); if (!v) setEditing(null); }}
+        prefill={editing?.prefill}
+        editId={editing?.id}
+        onSaved={load}
+      />
     </AppShell>
   );
 }
